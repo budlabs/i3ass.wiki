@@ -55,5 +55,5 @@ tab.
 
 DEPENDENCIES
 ------------
-`i3wm`
+`i3`
 `gawk`

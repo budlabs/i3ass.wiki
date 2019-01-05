@@ -90,3 +90,4 @@ DEPENDENCIES
 `i3var`
 `xdotool`
 `i3fyra`
+`i3`

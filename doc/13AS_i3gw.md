@@ -53,4 +53,4 @@ the last command (`kill`), destroys the container.
 
 DEPENDENCIES
 ------------
-`i3wm`
+`i3`
