@@ -19,6 +19,7 @@ a given criteria.  `i3run` will take different
 action depending on the state of the searched
 window:  
 
+
 | **target window state**          | **action**
 |:---------------------------------|:------------
 | Active and not handled by i3fyra | hide
@@ -29,13 +30,12 @@ window:
 | Not found                        | execute command (`-e`)
 
 
-
 Hidden in this context,  means that window is on
 the scratchpad. Show in this context means,  move
 window to current workspace.  
 
 
-`-e` is optional, if no *COMMAND* is passed and no window is found,  nothing happens.  It is important that `-e` *COMMAND* is **the last of the options**.  It is also important that *COMMAND* **will spawn a window matching the criteria**,  otherwise the script will get stuck in a loop waiting for the window to appear. (*it will stop waiting for the window to appear after 10 seconds*)
+`-e` is optional, if no *COMMAND* is passed and no window is found,  nothing happens.  It is important that `-e` *COMMAND* is **the last of the options**.  It is also important that *COMMAND* **will spawn a window matching the criteria**,  otherwise the script will get stuck in a loop waiting for the window to appear. (*it will stop waiting for the window to appear after 60 seconds*)
 
 
 OPTIONS

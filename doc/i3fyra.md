@@ -3,11 +3,11 @@
 SYNOPSIS
 --------
 ```text
-i3fyra --show|-s CONTAINER
-i3fyra --float|-a [--target|-t CRITERION]
-i3fyra --hide|-z CONTAINER
-i3fyra --layout|-l LAYOUT
-i3fyra --move|-m DIRECTION|CONTAINER [--speed|-p INT]  [--target|-t CRITERION]
+i3fyra --show|-s CONTAINER [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
+i3fyra --float|-a [--array ARRAY] [--verbose] [--dryrun]
+i3fyra --hide|-z CONTAINER [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
+i3fyra --layout|-l LAYOUT [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
+i3fyra --move|-m DIRECTION|CONTAINER [--force|-f] [--speed|-p INT] [--array ARRAY] [--verbose] [--dryrun]
 i3fyra --help|-h
 i3fyra --version|-v
 ```
@@ -69,6 +69,23 @@ Show target container. If it doesn't exist, it
 will be created and current window will be put in
 it. If it is visible, nothing happens.
 
+`--force`|`-f`  
+If set virtual positions will be ignored.
+
+`--array` ARRAY  
+ARRAY should be the output of `i3list`. It is
+used to improve speed when **i3fyra** is executed
+from a script that already have the array, f.i.
+**i3run** and **i3Kornhe**.  
+
+`--verbose`  
+If set information about execution will be
+printed to **stderr**.
+
+`--dryrun`  
+If set no window manipulation will be done during
+execution.
+
 `--float`|`-a`  
 Autolayout. If current window is tiled: floating
 enabled If window is floating, it will be put in a
@@ -77,16 +94,6 @@ containers. The window will be placed in a hidden
 container. If no containers exist, container
 'A'will be created and the window will be put
 there.
-
-`--target`|`-t` CRITERION  
-Criteria is a string passed to i3list to use a
-different target then active window.  
-
-Example:  
-`$ i3fyra --move B --target "-i sublime_text"`
-this will target the first found window with the
-instance name *sublime_text*. See i3list(1), for
-all available options.
 
 `--hide`|`-z` CONTAINER  
 Hide target containers if visible.  
@@ -188,7 +195,7 @@ defaults to: A
 Workspace to use for i3fyra. If not set, the firs
 workspace that request to create the layout will
 be used.
-defaults to: 1
+defaults to: 
 
 `I3FYRA_ORIENTATION`  
 If set to `vertical` main split will be `AC` and
