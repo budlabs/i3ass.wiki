@@ -3,9 +3,10 @@
 SYNOPSIS
 --------
 ```text
-i3menu [--theme THEME] [--layout|-a LAYOUT] [--include|-i INCLUDESTRING] [--top|-t TOP] [--xpos|-x INT] [--xoffset INT] [--ypos|-y INT] [--yoffset INT] [--width|-w INT] [--options|-o OPTIONS] [--prompt|-p PROMPT]  [--filter|-f FILTER] [--show MODE] [--modi MODI] [--target TARGET] [--orientation ORIENTATION] [--anchor INT] [--height INT] [--fallback FALLBACK]
+i3menu [--theme THEME] [--layout|-a LAYOUT] [--include|-i INCLUDESTRING] [--top|-t TOP] [--xpos|-x INT] [--xoffset INT] [--ypos|-y INT] [--yoffset INT] [--width|-w INT] [--options|-o OPTIONS] [--prompt|-p PROMPT]  [--filter|-f FILTER] [--show MODE] [--modi MODI] [--target TARGET] [--orientation ORIENTATION] [--anchor INT] [--height INT] [--fallback FALLBACK] 
 i3menu --help|-h
 i3menu --version|-v
+i3menu [--verbose] [--dryrun]
 ```
 
 DESCRIPTION
@@ -250,11 +251,23 @@ a menu with `--layout window` and last if no
 target window can be found, the menu will get
 displayed at the mouse pointer.
 
+#options-verbose-description
+
+Print additional information to STDERR
+
+#options-dryrun-description
+
+Do not execute any i3-msg commands
+
 `--help`|`-h`  
 Show help and exit.
 
 `--version`|`-v`  
 Show version and exit
+
+`--verbose`  
+
+`--dryrun`  
 
 
 ENVIRONMENT

@@ -3,11 +3,11 @@
 SYNOPSIS
 --------
 ```text
-i3fyra --show|-s CONTAINER [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
-i3fyra --float|-a [--array ARRAY] [--verbose] [--dryrun]
-i3fyra --hide|-z CONTAINER [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
+i3fyra --show|-s CONTAINER [--force|-f]
+i3fyra --float|-a
+i3fyra --hide|-z CONTAINER [--force|-f]
 i3fyra --layout|-l LAYOUT [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
-i3fyra --move|-m DIRECTION|CONTAINER [--force|-f] [--speed|-p INT] [--array ARRAY] [--verbose] [--dryrun]
+i3fyra --move|-m DIRECTION|CONTAINER [--force|-f] [--speed|-p INT]
 i3fyra --help|-h
 i3fyra --version|-v
 ```
@@ -43,9 +43,9 @@ The visibility of containers and families can be
 toggled. Not visible containers are placed on the
 scratchpad.  
 
-The visibility is toggled by either using *show*
-(`-s`) or *hide* (`-z`). But more often by moving
-a container in an *impossible* direction, (*see
+The visibility is toggled by either using
+`--show` or `--hide`. But more often by moving a
+container in an *impossible* direction,(*see
 examples below*).  
 
 The **i3fyra** layout is only active on one
@@ -72,20 +72,6 @@ it. If it is visible, nothing happens.
 `--force`|`-f`  
 If set virtual positions will be ignored.
 
-`--array` ARRAY  
-ARRAY should be the output of `i3list`. It is
-used to improve speed when **i3fyra** is executed
-from a script that already have the array, f.i.
-**i3run** and **i3Kornhe**.  
-
-`--verbose`  
-If set information about execution will be
-printed to **stderr**.
-
-`--dryrun`  
-If set no window manipulation will be done during
-execution.
-
 `--float`|`-a`  
 Autolayout. If current window is tiled: floating
 enabled If window is floating, it will be put in a
@@ -108,6 +94,20 @@ negative. The whole argument needs to be quoted.
 Example:  
 `$ i3fyra --layout 'AB=-300 BD=420'`  
 
+
+`--array` ARRAY  
+ARRAY should be the output of `i3list`. It is
+used to improve speed when **i3fyra** is executed
+from a script that already have the array, f.i.
+**i3run** and **i3Kornhe**.  
+
+`--verbose`  
+If set information about execution will be
+printed to **stderr**.
+
+`--dryrun`  
+If set no window manipulation will be done during
+execution.
 
 `--move`|`-m` CONTAINER  
 Moves current window to target container, either
@@ -148,16 +148,15 @@ layout would looks like this:
 ```
 
 
-If action: *move up* (`-m u`) would be called
-when container **B** is active and **D** is
-hidden. Container **D** would be shown. If action
-would have been: *move down* (`-m d`), **D** would
-be shown but **B** would be placed below **D**,
-this means that the containers will also swap
-names. If action would have been *move left* (`-m
-l`) the active window in B would be moved to
-container **A**. If action was *move right* (`-m
-r`) **A** and **C** would be hidden:  
+If action: `--move up` would be executed when
+container **B** is active and **D** is hidden.
+Container **D** would be shown. If action would
+have been: `--move down`, **D** would be shown but
+**B** would be placed below **D**, this means that
+the containers will also swap names. If action
+would have been `--move left` the active window in
+B would be moved to container **A**. If action was
+`--move right`, **A** and **C** would be hidden:  
 
 ``` text
   B B
@@ -165,9 +164,9 @@ r`) **A** and **C** would be hidden:
 ```
 
 
-If we now *move left* (`-m l`), **A** and **C**
-would be shown again but to the right of **B**,
-the containers would also change names, so **B**
+If we now `--move left`, **A** and **C** would be
+shown again but to the right of **B**, the
+containers would also change names, so **B**
 becomes **A**, **A** becomes **B** and **C**
 becomes **D**:  
 
@@ -210,6 +209,5 @@ DEPENDENCIES
 `gawk`
 `i3`
 `i3list`
-`i3gw`
 `i3var`
 `i3viswiz`
