@@ -106,7 +106,6 @@ defaults to: $HOME/.config
 
 `I3_KING_RULE_FILE`  
 Path to file containing rules to be parsed.
-Defaults to $XDG_CONFIG_HOME/i3king/rules
 defaults to: $XDG_CONFIG_HOME/i3king/rules
 
 DEPENDENCIES
