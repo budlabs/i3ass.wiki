@@ -2,6 +2,7 @@
 - [i3fyra](https://github.com/budlabs/i3ass/wiki/i3fyra.md)
 - [i3get](https://github.com/budlabs/i3ass/wiki/i3get.md)
 - [i3gw](https://github.com/budlabs/i3ass/wiki/i3gw.md)
+- [i3king](https://github.com/budlabs/i3ass/wiki/i3king.md)
 - [i3Kornhe](https://github.com/budlabs/i3ass/wiki/i3Kornhe.md)
 - [i3list](https://github.com/budlabs/i3ass/wiki/i3list.md)
 - [i3menu](https://github.com/budlabs/i3ass/wiki/i3menu.md)
