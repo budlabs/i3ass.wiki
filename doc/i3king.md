@@ -44,6 +44,7 @@ available, so you can make variables.
 
 Two built in magic variables are avaible in the
 config:  
+
 - $INSTANCE
 
 - $CLASS
