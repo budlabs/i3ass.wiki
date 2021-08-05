@@ -7,7 +7,7 @@ i3fyra --show|-s CONTAINER [--force|-f]
 i3fyra --float|-a
 i3fyra --hide|-z CONTAINER [--force|-f]
 i3fyra --layout|-l LAYOUT [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
-i3fyra --move|-m DIRECTION|CONTAINER [--force|-f] [--speed|-p INT]
+i3fyra --move|-m DIRECTION|CONTAINER [--conid ID] [--force|-f] [--speed|-p INT]
 i3fyra --help|-h
 i3fyra --version|-v
 ```
@@ -124,6 +124,10 @@ with this action can be defined with the `--speed`
 option. Example: `$ i3fyra --speed 30 -m r` Will
 move current window 30 pixels to the right, if it
 is floating.
+
+`--conid`|`-m` ID  
+To set the target window for operations. If not
+set the active window will be used.
 
 `--speed`|`-p` INT  
 Distance in pixels to move a floating window.

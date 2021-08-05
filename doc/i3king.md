@@ -3,7 +3,8 @@
 SYNOPSIS
 --------
 ```text
-i3king --config|-c FILE
+i3king [--config|-c FILE] [--no-restart]
+i3king --apply|-a [--config|-c FILE]
 i3king --json JSON [--verbose] [--dryrun] [--log FILE]
 i3king --help|-h
 i3king --version|-v
@@ -42,12 +43,16 @@ rules are normal).
 Just like in the i3 config the `set` directive is
 available, so you can make variables.
 
-Two built in magic variables are avaible in the
+Some built in magic variables are avaible in the
 config:  
 
 - $INSTANCE
 
 - $CLASS
+
+- $CONID
+
+- $WINID
 
 
 EXAMPLE
@@ -66,7 +71,31 @@ instance name of all windows, except a URxvt
 window with the instance name htop, and firefox
 windows.
 
-If $I3_KING_RULES_FILE doesn't exist, a example rule file will get created. See that file for details about the syntax.
+If $I3_KING_RULES_FILE doesn't exist, a example
+rule file will get created. See that file for
+details about the syntax.
+
+If you used to have `for_window` rules that
+triggered `i3fyra --move` commands. It is
+recommended to use the built in varialbe
+**$CONID** when executing i3fyra:  
+
+EXAMPLE
+-------
+
+``` text
+# old i3 version:
+for_window [instance=qutebrowser] exec --no-startup-id i3fyra --move C
+
+# with i3 king:
+instance=qutebrowser
+  exec --no-startup-id i3fyra --conid $CONID --move C
+```
+
+
+(*the `--conid` option in i3fyra is brand new*)
+
+If the `restart` command is issued from i3, all windows lose gets new container IDs, marks are lost and other more or less strange things might happen to the layout. Another thing is that all open IPC sockets are closed and this means that any ipc subscriber would have to be restarted. **i3king** will when this happens match all known windows against the rules again, and automatically restart itself. If you for some reason don't want this behaviour, use the `--no-restart` option.
 
 
 OPTIONS
@@ -76,6 +105,16 @@ OPTIONS
 Override the value of the Environment variable
 **I3_KING_RULE_FILE** . Or the default value:  
 `~/.config/i3king/rules`
+
+`--no-restart`  
+When i3 emits the `restart` event all IPC
+subscribers needs to be restarted. i3King does
+this automatically but with this option set, it
+will instead just die.
+
+`--apply`|`-a`  
+Match all existing windows against the rules and
+exit.
 
 `--json` JSON  
 Parse JSON instead of the output from: `i3-msg -t
@@ -113,3 +152,5 @@ DEPENDENCIES
 ------------
 `bash`
 `i3-msg`
+`gawk`
+`i3get`

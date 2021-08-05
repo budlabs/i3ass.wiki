@@ -69,6 +69,7 @@ characters:
 |`e`         | fullscreen       | 1 or 0
 |`s`         | sticky           | true or false
 |`u`         | urgent           | true or false
+|`y`         | window_type      | string
 
 Each character in OUTPUT will be tested and the
 return value will be printed on a new line. If no
