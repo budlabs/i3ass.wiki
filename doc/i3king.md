@@ -3,7 +3,7 @@
 SYNOPSIS
 --------
 ```text
-i3king [--config|-c FILE] [--no-restart]
+i3king [--config|-c FILE] [--no-apply] [--no-restart]
 i3king --apply|-a [--config|-c FILE]
 i3king --json JSON [--verbose] [--dryrun] [--log FILE]
 i3king --help|-h
@@ -95,7 +95,7 @@ instance=qutebrowser
 
 (*the `--conid` option in i3fyra is brand new*)
 
-If the `restart` command is issued from i3, all windows lose gets new container IDs, marks are lost and other more or less strange things might happen to the layout. Another thing is that all open IPC sockets are closed and this means that any ipc subscriber would have to be restarted. **i3king** will when this happens match all known windows against the rules again, and automatically restart itself. If you for some reason don't want this behaviour, use the `--no-restart` option.
+If the `restart` command is issued from i3, all windows lose gets new container IDs, marks are lost and other more or less strange things might happen to the layout. Another thing is that all open IPC sockets are closed and this means that any ipc subscriber would have to be restarted. **i3king** will, when the socket is broken, match all known windows against the rules again, and automatically restart itself. If you for some reason don't want this behaviour, try `--no- restart` and/or `--no-apply` options.
 
 
 OPTIONS
@@ -106,11 +106,15 @@ Override the value of the Environment variable
 **I3_KING_RULE_FILE** . Or the default value:  
 `~/.config/i3king/rules`
 
+`--no-apply`  
+If this option is set it will not automatically
+apply rules to all windows when the IPC socket is
+broken (happens on a crash or on `restart`). This
+option has no effect if `--no-restart` is used.
+
 `--no-restart`  
-When i3 emits the `restart` event all IPC
-subscribers needs to be restarted. i3King does
-this automatically but with this option set, it
-will instead just die.
+When the IPC socket is broken, i3king will
+automatically restart if this option is not set.
 
 `--apply`|`-a`  
 Match all existing windows against the rules and
