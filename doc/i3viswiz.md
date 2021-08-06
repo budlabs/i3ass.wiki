@@ -104,6 +104,10 @@ sw           | active workspace width
 sh           | active workspace height
 sx           | active workspace x position
 sy           | active workspace y position
+aw           | active window width
+ah           | active window height
+ax           | active window x position
+ay           | active window y position
 trgx         | target windows x position
 trgy         | target windows y position
 grouplayout  | active windows parent container layout (tabbed|splitv|splith|stacked)
