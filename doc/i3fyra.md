@@ -7,7 +7,7 @@ i3fyra --show|-s CONTAINER [--force|-f]
 i3fyra --float|-a
 i3fyra --hide|-z CONTAINER [--force|-f]
 i3fyra --layout|-l LAYOUT [--force|-f] [--array ARRAY] [--verbose] [--dryrun]
-i3fyra --move|-m DIRECTION|CONTAINER [--conid ID] [--force|-f] [--speed|-p INT]
+i3fyra --move|-m DIRECTION|CONTAINER [--conid|-n ID] [--force|-f] [--speed|-p INT]
 i3fyra --help|-h
 i3fyra --version|-v
 ```
@@ -125,7 +125,7 @@ option. Example: `$ i3fyra --speed 30 -m r` Will
 move current window 30 pixels to the right, if it
 is floating.
 
-`--conid`|`-m` ID  
+`--conid`|`-n` ID  
 To set the target window for operations. If not
 set the active window will be used.
 
@@ -207,6 +207,18 @@ split will be `AB` and families will be `AC` and
 `BD`.
 defaults to: horizontal
 
+`XDG_RUNTIME_DIR`  
+
+defaults to: /tmp
+
+`I3_KING_PID_FILE`  
+When i3king is running this file contains the pid
+of the i3king process. It is used by **i3fyra** to
+know if i3king is running, if it is, it will try
+to match windows against the rules when `--float`
+option toggles the floating state to tiled.
+defaults to: $XDG_RUNTIME_DIR/i3king.pid
+
 DEPENDENCIES
 ------------
 `bash`
@@ -215,3 +227,4 @@ DEPENDENCIES
 `i3list`
 `i3var`
 `i3viswiz`
+`i3king`

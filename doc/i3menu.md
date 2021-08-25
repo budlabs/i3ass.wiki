@@ -3,10 +3,7 @@
 SYNOPSIS
 --------
 ```text
-i3menu [--theme THEME] [--layout|-a LAYOUT] [--include|-i INCLUDESTRING] [--top|-t TOP] [--xpos|-x INT] [--xoffset INT] [--ypos|-y INT] [--yoffset INT] [--width|-w INT] [--options|-o OPTIONS] [--prompt|-p PROMPT]  [--filter|-f FILTER] [--show MODE] [--modi MODI] [--target TARGET] [--orientation ORIENTATION] [--anchor INT] [--height INT] [--fallback FALLBACK] [--no-auto-position] 
-i3menu --help|-h
-i3menu --version|-v
-i3menu [--verbose] [--dryrun]
+i3menu [OPTIONS] <stdin>
 ```
 
 DESCRIPTION
@@ -270,6 +267,10 @@ Show version and exit
 `--verbose`  
 
 `--dryrun`  
+
+`--list-directory` DIRECTORY  
+This option will list filenames in DIRECORY. The
+selected item will be returned with the full path.
 
 
 ENVIRONMENT

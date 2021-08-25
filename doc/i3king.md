@@ -5,6 +5,7 @@ SYNOPSIS
 ```text
 i3king [--config|-c FILE] [--no-apply] [--no-restart]
 i3king --apply|-a [--config|-c FILE]
+i3king --conid|-n CONID [--print-commands] [--config|-c FILE]
 i3king --json JSON [--verbose] [--dryrun] [--log FILE]
 i3king --help|-h
 i3king --version|-v
@@ -29,16 +30,18 @@ are
 - **window_type**
 
 
-It is also possible to use **GLOBAL** rules which
-will match any windows. But each global rules can
-have a **black**list with windows that will not
-trigger that rule.
+Use **GLOBAL** rules to match any windows. global
+rules can have a **black**list for windows that
+will not trigger the rule.
 
 A variant of the GLOBAL rule is **DEFAULT**
 rules, which works exactly like GLOBAL rules,
 except they only get triggered if the window
 didn't match any *"normal"* rules (regular GLOBAL
 rules are normal).
+
+**ON_CLOSE** work like normal rules but will only
+trigger when a window is closed.
 
 Just like in the i3 config the `set` directive is
 available, so you can make variables.
@@ -120,6 +123,14 @@ automatically restart if this option is not set.
 Match all existing windows against the rules and
 exit.
 
+`--conid`|`-n` CONID  
+will match window with CONID against the rules
+and exit.
+
+`--print-commands`  
+Print commands to STDOUT instead of executing
+them.
+
 `--json` JSON  
 Parse JSON instead of the output from: `i3-msg -t
 subscribe`
@@ -148,9 +159,21 @@ ENVIRONMENT
 
 defaults to: $HOME/.config
 
+`XDG_RUNTIME_DIR`  
+
+defaults to: /tmp
+
 `I3_KING_RULE_FILE`  
 Path to file containing rules to be parsed.
 defaults to: $XDG_CONFIG_HOME/i3king/rules
+
+`I3_KING_PID_FILE`  
+When i3king is running this file contains the pid
+of the i3king process. It is used by **i3fyra** to
+know if i3king is running, if it is, it will try
+to match windows against the rules when `--float`
+option toggles the floating state to tiled.
+defaults to: $XDG_RUNTIME_DIR/i3king.pid
 
 DEPENDENCIES
 ------------
