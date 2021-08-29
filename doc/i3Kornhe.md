@@ -38,10 +38,10 @@ Below is how I have set up this mode:
 # these keybindings are outside the mode definition
 
 # group A, enter size mode with direction:
-bindsym $mod+Control+Left    exec --no-startup-id i3Kornhe --speed 30 size left
-bindsym $mod+Control+Down    exec --no-startup-id i3Kornhe --speed 30 size down
-bindsym $mod+Control+Up      exec --no-startup-id i3Kornhe --speed 30 size up
-bindsym $mod+Control+Right   exec --no-startup-id i3Kornhe --speed 30 size right
+bindsym $mod+Control+Left    exec --no-startup-id i3Kornhe size --speed 30 left
+bindsym $mod+Control+Down    exec --no-startup-id i3Kornhe size --speed 30 down
+bindsym $mod+Control+Up      exec --no-startup-id i3Kornhe size --speed 30 up
+bindsym $mod+Control+Right   exec --no-startup-id i3Kornhe size --speed 30 right
 
 # group B, enter move mode with direction:
 # by using speed 0 (--speed 0), this will only enter the mode without
@@ -50,8 +50,6 @@ bindsym $mod+Shift+Left      exec --no-startup-id i3Kornhe move --speed 0 left
 bindsym $mod+Shift+Down      exec --no-startup-id i3Kornhe move --speed 0 down
 bindsym $mod+Shift+Up        exec --no-startup-id i3Kornhe move --speed 0 up
 bindsym $mod+Shift+Right     exec --no-startup-id i3Kornhe move --speed 0 right
-
-...
 
 mode "sizemode" {
   # group 1 only send direction speed 30:
@@ -67,10 +65,10 @@ mode "sizemode" {
   bindsym Shift+Right   exec --no-startup-id i3Kornhe --speed 5 right
 
   # group 3 change size direction:
-  bindsym $mod+Left     exec --no-startup-id i3Kornhe size left
-  bindsym $mod+Down     exec --no-startup-id i3Kornhe size down
-  bindsym $mod+Up       exec --no-startup-id i3Kornhe size up
-  bindsym $mod+Right    exec --no-startup-id i3Kornhe size right
+  bindsym $mod+Controle+Left     exec --no-startup-id i3Kornhe size left
+  bindsym $mod+Controle+Down     exec --no-startup-id i3Kornhe size down
+  bindsym $mod+Controle+Up       exec --no-startup-id i3Kornhe size up
+  bindsym $mod+Controle+Right    exec --no-startup-id i3Kornhe size right
 
   # group 4 enter move mode:
   bindsym m exec --no-startup-id i3Kornhe move --speed 0 left
