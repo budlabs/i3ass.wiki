@@ -65,10 +65,10 @@ mode "sizemode" {
   bindsym Shift+Right   exec --no-startup-id i3Kornhe --speed 5 right
 
   # group 3 change size direction:
-  bindsym $mod+Controle+Left     exec --no-startup-id i3Kornhe size left
-  bindsym $mod+Controle+Down     exec --no-startup-id i3Kornhe size down
-  bindsym $mod+Controle+Up       exec --no-startup-id i3Kornhe size up
-  bindsym $mod+Controle+Right    exec --no-startup-id i3Kornhe size right
+  bindsym $mod+Control+Left     exec --no-startup-id i3Kornhe size left
+  bindsym $mod+Control+Down     exec --no-startup-id i3Kornhe size down
+  bindsym $mod+Control+Up       exec --no-startup-id i3Kornhe size up
+  bindsym $mod+Control+Right    exec --no-startup-id i3Kornhe size right
 
   # group 4 enter move mode:
   bindsym m exec --no-startup-id i3Kornhe move --speed 0 left
