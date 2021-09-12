@@ -29,6 +29,8 @@ are
 
 - **window_type**
 
+- **window_role**
+
 
 Use **GLOBAL** rules to match any windows. global
 rules can have a **black**list for windows that
@@ -173,7 +175,7 @@ of the i3king process. It is used by **i3fyra** to
 know if i3king is running, if it is, it will try
 to match windows against the rules when `--float`
 option toggles the floating state to tiled.
-defaults to: $XDG_RUNTIME_DIR/i3king.pid
+defaults to: $XDG_RUNTIME_DIR/i3ass/i3king.pid
 
 DEPENDENCIES
 ------------
