@@ -70,6 +70,7 @@ characters:
 |`s`         | sticky           | true or false
 |`u`         | urgent           | true or false
 |`y`         | window_type      | string
+|`r`         | window_role      | string
 
 Each character in OUTPUT will be tested and the
 return value will be printed on a new line. If no
