@@ -100,7 +100,23 @@ instance=qutebrowser
 
 (*the `--conid` option in i3fyra is brand new*)
 
-If the `restart` command is issued from i3, all windows lose gets new container IDs, marks are lost and other more or less strange things might happen to the layout. Another thing is that all open IPC sockets are closed and this means that any ipc subscriber would have to be restarted. **i3king** will, when the socket is broken, match all known windows against the rules again, and automatically restart itself. If you for some reason don't want this behaviour, try `--no- restart` and/or `--no-apply` options.
+If the `restart` command is issued from i3, all
+windows lose gets new container IDs, marks are
+lost and other more or less strange things might
+happen to the layout. Another thing is that all
+open IPC sockets are closed and this means that
+any ipc subscriber would have to be restarted.
+**i3king** will, when the socket is broken, match
+all known windows against the rules again, and
+automatically restart itself. If you for some
+reason don't want this behaviour, try `--no-
+restart` and/or `--no-apply` options.
+
+protip
+------
+
+
+Sending USR1 to the i3king process will restart i3king. Hint: `kill -USR1 $(< "$XDG_RUNTIME_DIR/i3ass/i3king.pid")`
 
 
 OPTIONS
