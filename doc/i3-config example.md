@@ -142,6 +142,14 @@ bindsym $mod+space focus mode_toggle
 
 bindsym $mod+f fullscreen toggle
 
+# move current window to workspace "zen"
+# if the window is already there, move it back to
+# where it came from.
+bindsym $mod+z exec --no-startup-id i3zen --workspace zen
+
+# focus the zen workspace
+bindsym $mod+Shift+z workspace zen
+
 set $ws1 "1"
 set $ws2 "2"
 set $ws3 "3"
