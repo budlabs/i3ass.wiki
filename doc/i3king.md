@@ -6,7 +6,9 @@ SYNOPSIS
 i3king [--config|-c FILE] [--no-apply] [--no-restart]
 i3king --apply|-a [--config|-c FILE]
 i3king --conid|-n CONID [--print-commands] [--config|-c FILE]
+i3king --winid|-d WINID [--print-commands] [--config|-c FILE]
 i3king --json JSON [--verbose] [--dryrun] [--log FILE]
+i3king --reload
 i3king --help|-h
 i3king --version|-v
 ```
@@ -58,6 +60,8 @@ config:
 - $CONID
 
 - $WINID
+
+- $TITLE
 
 
 EXAMPLE
@@ -149,6 +153,8 @@ and exit.
 Print commands to STDOUT instead of executing
 them.
 
+`--winid`|`-d` WINID  
+
 `--json` JSON  
 Parse JSON instead of the output from: `i3-msg -t
 subscribe`
@@ -162,6 +168,8 @@ Parse rules but don't execute commands.
 `--log` FILE  
 Same as verbose but the output is printed to FILE
 instead.
+
+`--reload`  
 
 `--help`|`-h`  
 Show help and exit.

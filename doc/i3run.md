@@ -58,6 +58,9 @@ current workspace
 `--nohide`|`-g`  
 Don't hide window/container if it's active.
 
+`--verbose`  
+More stuff is printed to stderr
+
 `--class`|`-c` CLASS  
 Search for windows with the given CLASS
 
