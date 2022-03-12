@@ -1,72 +1,49 @@
-# `i3list` - list information about the current i3 session.
+# i3list
 
-SYNOPSIS
---------
+short description of the script
+
+---
+
+
+    i3list     [--json JSON]  
+    i3list     --instance|-i TARGET [--json JSON] [--verbose]  
+    i3list     --class|-c    TARGET [--json JSON] [--verbose]  
+    i3list     --conid|-n    TARGET [--json JSON] [--verbose]  
+    i3list     --winid|-d    TARGET [--json JSON] [--verbose]  
+    i3list     --mark|-m     TARGET [--json JSON] [--verbose]  
+    i3list     --title|-t    TARGET [--json JSON] [--verbose]  
+    i3list     --help|-h  
+    i3list     --version|-v  
+
+    -n, --conid TARGET    | Search for windows with a CON_ID matching TARGET   
+    --verbose             | short description                                  
+    -i, --instance TARGET | Search for windows with a instance matching TARGET 
+    --json JSON           | use JSON instead of output from i3-msg -t get_tree 
+    -c, --class TARGET    | Search for windows with a class matching TARGET    
+    -d, --winid TARGET    | Search for windows with a WINDOW_ID matching TARGET
+    -v, --version         | print version info and exit                        
+    -h, --help            | print help and exit                                
+    -t, --title TARGET    | Search for windows with a title matching TARGET    
+    -m, --mark TARGET     | Search for windows with a mark matching TARGET     
+
+# USAGE
+
+`i3list` prints a list in a *array* formatted list. 
+If a search criteria is given 
+(`-c`|`-i`|`-n`|`-d`|`-m`) 
+information about the first window matching the criteria is displayed. 
+Information about the active window is always displayed. 
+If no search criteria is given, 
+the active window will also be the target window.
+
+By using eval, 
+the output can be used as an array in bash scripts, 
+but the array needs to be declared first.
+
+# EXAMPLE
+
 ```text
-i3list [--json JSON]
-i3list --instance|-i TARGET [--json JSON]
-i3list --class|-c    TARGET [--json JSON]
-i3list --conid|-n    TARGET [--json JSON]
-i3list --winid|-d    TARGET [--json JSON]
-i3list --mark|-m     TARGET [--json JSON]
-i3list --title|-t    TARGET [--json JSON]
-i3list --help|-h
-i3list --version|-v
-```
-
-DESCRIPTION
------------
-`i3list` prints a list in a *array* formatted
-list.  If a search criteria is given 
-(`-c`|`-i`|`-n`|`-d`|`-m`)  information about the
-first window matching the criteria is displayed. 
-Information about the active window is always
-displayed.  If no search criteria is given,  the
-active window will also be the target window.
-
-By using eval,  the output can be used as an array in bash scripts,  but the array needs to be declared first.
-
-
-OPTIONS
--------
-
-`--json` JSON  
-use JSON instead of output from  `i3-msg -t
-get_tree`
-
-`--instance`|`-i` TARGET  
-Search for windows with a instance matching
-*TARGET*
-
-`--class`|`-c` TARGET  
-Search for windows with a class matching *TARGET*
-
-`--conid`|`-n` TARGET  
-Search for windows with a **CON_ID** matching
-*TARGET*
-
-`--winid`|`-d` TARGET  
-Search for windows with a **WINDOW_ID** matching
-*TARGET*
-
-`--mark`|`-m` TARGET  
-Search for windows with a **mark** matching
-*TARGET*
-
-`--title`|`-t` TARGET  
-Search for windows with a **title** matching
-*TARGET*  
-
-`--help`|`-h`  
-Show help and exit.
-
-`--version`|`-v`  
-Show version and exit.
-
-
-EXAMPLES
---------
-```text$ i3list
+$ i3list
 i3list[AWF]=0                  # Active Window floating
 i3list[ATW]=270                # Active Window tab width
 i3list[ATX]=540                # Active Window tab x postion
@@ -149,8 +126,15 @@ $ echo ${i3list[WAW]}
 1080
 ```
 
-DEPENDENCIES
-------------
-`bash`
-`gawk`
-`i3`
+# OPTIONS
+
+
+# SEE ALSO
+Project site: <https://github.com/budlabs/i3ass>
+
+# CONTACT
+File bugs and feature requests at the following URL:  
+<https://github.com/budlabs/i3ass/issues>
+
+# AUTHOR
+i3list was written by budRich of budlabs

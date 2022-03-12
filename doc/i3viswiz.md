@@ -1,96 +1,118 @@
-# `i3viswiz` - Professional window focus for i3wm
+# i3viswiz
 
-SYNOPSIS
---------
-```text
-i3viswiz [--gap|-g GAPSIZE] DIRECTION 
-i3viswiz --title|-t       [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f] 
-i3viswiz --instance|-i    [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]
-i3viswiz --class|-c       [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]
-i3viswiz --titleformat|-o [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]
-i3viswiz --winid|-d       [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]
-i3viswiz --parent|-p      [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]
-i3viswiz [--json JSON] [--debug VARLIST] [--debug-format FORMAT] [--verbose]
-i3viswiz --help|-h
-i3viswiz --version|-v
-```
+Professional window focus for i3wm
 
-DESCRIPTION
------------
+---
+
+
+    i3viswiz     [--gap|-g GAPSIZE] DIRECTION   
+    i3viswiz     --title|-t TITLE       [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]   
+    i3viswiz     --instance|-i INSTANCE   [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]  
+    i3viswiz     --class|-c CLASS      [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]  
+    i3viswiz     --titleformat|-o FORMAT [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]  
+    i3viswiz     --winid|-d  WINID     [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]  
+    i3viswiz     --parent|-p  CONTAINER   [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]  
+    i3viswiz     --role|-r ROLE       [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]  
+    i3viswiz     --type|-y TYPE       [--gap|-g GAPSIZE] [DIRECTION|TARGET] [--focus|-f]  
+    i3viswiz     --scratchpad  
+    i3viswiz     [--json JSON] [--debug VARLIST] [--debug-format FORMAT] [--verbose]  
+    i3viswiz     --help|-h  
+    i3viswiz     --version|-v  
+
+    --verbose                | louder output                                                               
+    -i, --instance INSTANCE  | find window by instance                                                     
+    --debug VARLIST          | detailed output                                                             
+    --debug-format FORMAT    | how to format debug output                                                  
+    -y, --type TYPE          | find window by window_type                                                  
+    -o, --titleformat FORMAT | find window by title_format                                                 
+    --json JSON              | use JSON instead of i3-msg -t get_tree                                      
+    -r, --role ROLE          | find window by window_role                                                  
+    -c, --class CLASS        | find window by class                                                        
+    --parent -p CONTAINER    | window is visible in the i3fyra CONTAINER                                   
+    -d, --winid WINID        | window is visible with WINID                                                
+    -f, --focus              | focus target visible window                                                 
+    -v, --version            | print version info and exit                                                 
+    -h, --help               | print help and exit                                                         
+    --scratchpad             | this will treat the scratchpad as the active workspace.                     
+    -g, --gap GAPSIZE        | distance in pixels from the current window where new focus will be searched.
+    -t, --title TITLE        | find window by class                                                        
+
+# USAGE
+
 `i3viswiz` either prints a list of the currently
 visible tiled windows to `stdout` or shifts the
 focus depending on the arguments.  
 
 If a *DIRECTION* (left|right|up|down) is passed,
 `i3wizvis` will shift the focus to the window
-closest in the given *DIRECTION*, or warp focus if
-there are no windows in the given direction.
+closest in the given *DIRECTION*, or warp focus
+if there are no windows in the given direction. 
+
+# examples
+
+replace the normal i3 focus keybindings with viswiz like this:
+
+``` text
+Normal binding:
+bindsym Mod4+Shift+Left   focus left
+
+Wizzy binding:
+bindsym Mod4+Left   exec --no-startup-id i3viswiz left
+```
+
+example output:  
+```text
+$ i3viswiz --instance LIST
+
+* 94475856575600 ws: 1 x: 0     y: 0     w: 1558  h: 410   | termsmall
+- 94475856763248 ws: 1 x: 1558  y: 0     w: 362   h: 272   | gl
+- 94475856286352 ws: 1 x: 0     y: 410   w: 1558  h: 643   | sublime_main
+- 94475856449344 ws: 1 x: 1558  y: 272   w: 362   h: 781   | thunar-lna
+```
+
+If `--class` , `--instance`, `--title`,
+`--titleformat`, `--winid` or `--parent` is used
+together with the argument **LIST**.
+i3viswiz will print this output, with the type in
+the last column of the table (class in the
+example above).  
+
+If the argument is not LIST the container ID of
+a visible window matching the criteria will be printed.  
+
+Assuming the same scenario as the example above,
+the following command:  
+`$ i3viswiz --instance termsmall`  
+will output the container_id (`94475856575600`).  
+If no window is matching output will be blank.  
+
+Multiple criteria is allowed:  
+`$ i3viswiz --instance termsmall --class URxvt`   
+
+**focus wrapping**  
+
+if the setting "focus_wrapping" is set
+to "workspace" in the i3config. i3viswiz will
+wrap the focus only inside the currenttly
+focused workspace instead of the whole work
+area (other monitors).
+
+The setting has to be present in the active config
+before the first i3viswiz invokation.
+
+To force this behavior otherwise, issue the following
+command:  
+`i3var set focus_wrap workspace`
+
+Or to disable it:  
+`i3var set focus_wrap normal`
+
+# OPTIONS
 
 
-OPTIONS
--------
 
-`--gap`|`-g` TARGET  
-Set GAPSIZE (defaults to 5). GAPSIZE is the
-distance in pixels from the current window where
-new focus will be searched.  
+## `--debug`        VARLIST   
 
-`--title`|`-t`  
-If **TARGET** matches the **TITLE** of a visible
-window, that windows  **CON_ID** will get printed
-to `stdout`. If no **TARGET** is specified, a list
-of all tiled windows will get printed with 
-**TITLE** as the last field of each row.
-
-`--focus`|`-f`  
-When used in conjunction with: `--titleformat`,
-`--title`, `--class`, `--instance`, `--winid` or
-`--parent`. The **CON_ID** of **TARGET** window
-will get focused if it is visible.
-
-`--instance`|`-i`  
-If **TARGET** matches the **INSTANCE** of a
-visible window, that windows  **CON_ID** will get
-printed to `stdout`. If no **TARGET** is
-specified, a list of all tiled windows will get
-printed with  **INSTANCE** as the last field of
-each row.
-
-`--class`|`-c`  
-If **TARGET** matches the **CLASS** of a visible
-window, that windows  **CON_ID** will get printed
-to `stdout`. If no **TARGET** is specified, a list
-of all tiled windows will get printed with 
-**CLASS** as the last field of each row.
-
-`--titleformat`|`-o`  
-If **TARGET** matches the **TITLE_FORMAT** of a
-visible window, that windows  **CON_ID** will get
-printed to `stdout`. If no **TARGET** is
-specified, a list of all tiled windows will get
-printed with  **TITLE_FORMAT** as the last field
-of each row.
-
-`--winid`|`-d`  
-If **TARGET** matches the **WIN_ID** of a visible
-window, that windows  **CON_ID** will get printed
-to `stdout`. If no **TARGET** is specified, a list
-of all tiled windows will get printed with 
-**WIN_ID** as the last field of each row.
-
-
-`--parent`|`-p`  
-If **TARGET** matches the **PARENT** of a visible
-window, that windows  **CON_ID** will get printed
-to `stdout`. If no **TARGET** is specified, a list
-of all tiled windows will get printed with 
-**PARENT** as the last field of each row.
-
-`--json` JSON  
-use JSON instead of output from  `i3-msg -t
-get_tree`
-
-`--debug` VARLIST  
 VARLIST is used to determine what to output. By
 default the value of VARLIST is: `LIST` .
 Available units are:  
@@ -120,113 +142,52 @@ LIST         | prints a table with all visible windows
 ALL          | all the above combined
 ```
 
-
 Multiple units can be used if comma separated.
+
+**NB**  
+For this option to be usefule LIST must be the
+search criterion.
 
 Example:  
 ```text
-$ i3viswiz --instance u --debug gap,wall,grouppos
+$ i3viswiz --instance LIST up --debug gap,wall,grouppos
 gap=5 wall=up-area grouppos=1 
 ```
 
+## `--debug-format` FORMAT   
 
-`--debug-format` FORMAT  
 The default value of FORMAT is "%k=%v ".  `%k` is
 translated to the key/unit name, and `%v` to the
-value.  
+value.
 
 Example:  
 ```text
-$ i3viswiz --instance u --debug gap,wall,grouppos --debug-format "%v\n"
+$ i3viswiz --instance LIST u --debug gap,wall,grouppos --debug-format "%v\n"
 5
 up-area
 1 
 ```
 
+## `--parent` `-p` CONTAINER    
 
-`--verbose`  
-If set, more stuff gets printed to **STDERR**
-during the execution of the script.
+CONTAINER is one of the i3fyra containers: A|B|C|D
 
-Example:  
-```text
-$ i3viswiz --instance u --debug gap --verbose 
+## `-f`, `--focus`           
 
----i3viswiz start---
-gap=5 
-f cleanup()
----i3viswiz done: 14ms---
-```
+if this is not set, the CON_ID of target window will
+get printed to STDOUT.
 
+## `--scratchpad`      
 
-`--help`|`-h`  
-Show help and exit.
+This is useful if you have a f.i. a tabbed container
+on the scratchpad, and you want to get the id of the
+window that have focus in that container.  
+# SEE ALSO
+Project site: <https://github.com/budlabs/i3ass>
 
-`--version`|`-v`  
-Show version and exit.
+# CONTACT
+File bugs and feature requests at the following URL:  
+<https://github.com/budlabs/i3ass/issues>
 
-
-EXAMPLES
---------
-replace the normal i3 focus keybindings with
-viswiz like this:
-
-``` text
-Normal binding:
-bindsym Mod4+Shift+Left   focus left
-
-Wizzy binding:
-bindsym Mod4+Left   exec --no-startup-id i3viswiz left
-```
-
-
-example output:  
-```text
-$ i3viswiz --instance
-
-* 94475856575600 ws: 1 x: 0     y: 0     w: 1558  h: 410   | termsmall
-- 94475856763248 ws: 1 x: 1558  y: 0     w: 362   h: 272   | gl
-- 94475856286352 ws: 1 x: 0     y: 410   w: 1558  h: 643   | sublime_main
-- 94475856449344 ws: 1 x: 1558  y: 272   w: 362   h: 781   | thunar-lna
-```
-
-
-If `--class` , `--instance`, `--title`,
-`--titleformat`, `--winid` or `--parent` is used
-together with a DIRECTION or no argument. i3viswiz
-will print this output, with the type in the last
-column of the table (class in the example above).  
-
-If argument is present and not a DIRECTION option
-will be a criteria and the argument the search
-string.  
-
-Assuming the same scenario as the example above,
-the following command:  
-`$ i3viswiz --instance termsmall`  
-will output the container_id (`94475856575600`).  
-If now window is matching output will be blank.  
-
-**focus wrapping**  
-
-if the setting "focus_wrapping" is set to
-"workspace" in the i3config. i3viswiz will wrap
-the focus only inside the currenttly focused
-workspace instead of the whole work area (other
-monitors).
-
-The setting has to be present in the active
-config before the first i3viswiz invokation.
-
-To force this behavior otherwise, issue the
-following command:  
-`i3var set focus_wrap workspace`
-
-Or to disable it:  
-`i3var set focus_wrap normal`
-
-DEPENDENCIES
-------------
-`bash`
-`gawk`
-`i3`
+# AUTHOR
+i3viswiz was written by budRich of budlabs
