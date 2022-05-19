@@ -1,7 +1,10 @@
 ## NAME
 i3zen - zentered container, full focus
 ## SYNOPSIS
-`options`
+    i3zen     [--width INT] [--height INT] [--xpos|-x INT] [--ypos|-y INT] [--mark|-m MARK] [--workspace|-w WORKSPACE]
+    i3zen     --verbose [--dryrun] 
+    i3zen     --help|-h
+    i3zen     --version|-v
 ## OPTIONS
     --dryrun                  | don't execute any commands  
     --height        INT       | height of zen container in percentage  
