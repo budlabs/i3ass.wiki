@@ -105,8 +105,6 @@ on the scratchpad, and you want to get the id of the
 window that have focus in that container.  
 
 ## USAGE
-## USAGE
-
 `i3viswiz` either prints a list of the currently
 visible tiled windows to `stdout` or shifts the
 focus depending on the arguments.  
@@ -174,8 +172,6 @@ command:
 
 Or to disable it:  
 `i3var set focus_wrap normal`
-
-## OPTIONS
 ## CONTACT
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
