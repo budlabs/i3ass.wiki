@@ -1,17 +1,12 @@
-# i3gw
-
-short description of the script
-
----
-
-usage: i3gw MARK
-
-    --verbose     | short description       
-    -v, --version | print messages to stderr
-    -h, --help    | print help and exit     
-
-# USAGE
-
+## NAME
+i3gw - a ghost window wrapper for i3wm
+## SYNOPSIS
+`i3gw MARK`
+## OPTIONS
+    -h, --help     | print help and exit  
+    --verbose      | short description  
+    -v, --version  | print messages to stderr  
+## USAGE
 `i3-msg` has an undocumented function: *open*, 
 it creates empty containers, 
 or as I call them: ghosts. 
@@ -24,7 +19,7 @@ That is what this script does,
 it creates a ghost, 
 get its `con_id` and marks it.
 
-# EXAMPLES
+## EXAMPLES
 
 `$ i3gw casper`  
 
@@ -39,16 +34,9 @@ $ i3-msg [con_mark=casper] kill
 ```
 
 the last command (`kill`), destroys the container.
-
-# OPTIONS
-
-
-# SEE ALSO
-Project site: <https://github.com/budlabs/i3ass>
-
-# CONTACT
-File bugs and feature requests at the following URL:  
-<https://github.com/budlabs/i3ass/issues>
-
-# AUTHOR
-i3gw was written by budRich of budlabs
+## CONTACT
+Send bugs and feature requests to:  
+https://github.com/budlabs/i3ass/issues
+## COPYRIGHT
+Copyright (c) 2017-2022, budRich of budlabs  
+SPDX-License-Identifier: MIT

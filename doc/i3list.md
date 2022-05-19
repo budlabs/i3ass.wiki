@@ -1,33 +1,27 @@
-# i3list
-
-short description of the script
-
----
-
-
-    i3list     [--json JSON]  
-    i3list     --instance|-i TARGET [--json JSON] [--verbose]  
-    i3list     --class|-c    TARGET [--json JSON] [--verbose]  
-    i3list     --conid|-n    TARGET [--json JSON] [--verbose]  
-    i3list     --winid|-d    TARGET [--json JSON] [--verbose]  
-    i3list     --mark|-m     TARGET [--json JSON] [--verbose]  
-    i3list     --title|-t    TARGET [--json JSON] [--verbose]  
-    i3list     --help|-h  
-    i3list     --version|-v  
-
-    -n, --conid TARGET    | Search for windows with a CON_ID matching TARGET   
-    --verbose             | short description                                  
-    -i, --instance TARGET | Search for windows with a instance matching TARGET 
-    --json JSON           | use JSON instead of output from i3-msg -t get_tree 
-    -c, --class TARGET    | Search for windows with a class matching TARGET    
-    -d, --winid TARGET    | Search for windows with a WINDOW_ID matching TARGET
-    -v, --version         | print version info and exit                        
-    -h, --help            | print help and exit                                
-    -t, --title TARGET    | Search for windows with a title matching TARGET    
-    -m, --mark TARGET     | Search for windows with a mark matching TARGET     
-
-# USAGE
-
+## NAME
+i3list - list information about the current i3 session.
+## SYNOPSIS
+    i3list     [--json JSON]
+    i3list     --instance|-i TARGET [--json JSON] [--verbose]
+    i3list     --class|-c    TARGET [--json JSON] [--verbose]
+    i3list     --conid|-n    TARGET [--json JSON] [--verbose]
+    i3list     --winid|-d    TARGET [--json JSON] [--verbose]
+    i3list     --mark|-m     TARGET [--json JSON] [--verbose]
+    i3list     --title|-t    TARGET [--json JSON] [--verbose]
+    i3list     --help|-h
+    i3list     --version|-v
+## OPTIONS
+    -c, --class    TARGET | Search for windows with a class matching *TARGET*  
+    -n, --conid    TARGET | Search for windows with a CON_ID matching TARGET  
+    -h, --help            | print help and exit  
+    -i, --instance TARGET | Search for windows with a instance matching TARGET  
+    --json         JSON   | Use JSON instead of output from  `i3-msg -t get_tree`   
+    -m, --mark     TARGET | Search for windows with a mark matching TARGET  
+    -t, --title    TARGET | Search for windows with a title matching TARGET    
+    --verbose             | Short description  
+    -v, --version         | Print version info and exit  
+    -d, --winid    TARGET | Search for windows with a **WINDOW_ID** matching *TARGET*  
+## USAGE
 `i3list` prints a list in a *array* formatted list. 
 If a search criteria is given 
 (`-c`|`-i`|`-n`|`-d`|`-m`) 
@@ -40,7 +34,7 @@ By using eval,
 the output can be used as an array in bash scripts, 
 but the array needs to be declared first.
 
-# EXAMPLE
+## EXAMPLE
 
 ```text
 $ i3list
@@ -125,16 +119,9 @@ $ eval "$(i3list)"
 $ echo ${i3list[WAW]}
 1080
 ```
-
-# OPTIONS
-
-
-# SEE ALSO
-Project site: <https://github.com/budlabs/i3ass>
-
-# CONTACT
-File bugs and feature requests at the following URL:  
-<https://github.com/budlabs/i3ass/issues>
-
-# AUTHOR
-i3list was written by budRich of budlabs
+## CONTACT
+Send bugs and feature requests to:  
+https://github.com/budlabs/i3ass/issues
+## COPYRIGHT
+Copyright (c) 2017-2022, budRich of budlabs  
+SPDX-License-Identifier: MIT

@@ -1,28 +1,41 @@
-# i3king
+## NAME
+i3king - window ruler
+## SYNOPSIS
+`i3king [OPTIONS]`
+## OPTIONS
+    -a, --apply                | Match all existing windows against the rules and exit.
+    -c, --config         FILE  | use FILE as config  
+    -n, --conid          CONID | window with CONID, match against rules and exit exit.
+    --dryrun                   | Parse rules but don't execute commands.
+    -h, --help                 | print help and exit  
+    --json               JSON  | use JSON instead of output from: `i3-msg -t subscribe`
+    --log                FILE  | print messages to FILE instead of STDERR  
+    --no-apply                 | dont re-apply the rules on i3 crash 
+    --no-restart               | dont restart on i3 crash  
+    --print-commands           | Print commands to STDOUT instead of executing them.
+    --reload                   | force reload of i3king  
+    --verbose                  | More verbose output to **STDERR**.  
+    -v, --version              | print version info and exit  
+    -d, --winid          WINID | window with WINID, match against rules and exit exit.  
+### -c, --config         FILE  
 
-short description of the script
+Override the value of the Environment variable
+**I3_KING_RULE_FILE** . Or the default value:  
+`~/.config/i3king/rules`
 
----
+### --no-apply                 
 
-usage: i3king [OPTIONS]
+If this option is set it will not automatically
+apply rules to all windows when the IPC socket is
+broken (happens on a crash or on `restart`).
+This option has no effect if `--no-restart` is used.
 
-    --log FILE        | print messages to FILE instead of STDERR              
-    --verbose         | More verbose output to STDERR.                        
-    -n, --conid CONID | window with CONID, match against rules and exit exit. 
-    -c, --config FILE | use FILE as config                                    
-    --no-restart      | dont restart on i3 crash                              
-    --json JSON       | use JSON instead of output from: i3-msg -t subscribe  
-    --no-apply        | dont re-apply the rules on i3 crash                   
-    -d, --winid WINID | window with WINID, match against rules and exit exit. 
-    -v, --version     | print version info and exit                           
-    -h, --help        | print help and exit                                   
-    --reload          | force reload of i3king                                
-    --print-commands  | Print commands to STDOUT instead of executing them.   
-    -a, --apply       | Match all existing windows against the rules and exit.
-    --dryrun          | Parse rules but don’t execute commands.               
+### --no-restart               
 
-# USAGE
+When the IPC socket is broken, i3king will automatically
+restart if this option is not set.
 
+## USAGE
 i3king will match all **new** windows against the
 rules defined in **I3_KING_RULE_FILE**
 (*`~/.config/i3king/rules`*). If a rule matches
@@ -111,52 +124,27 @@ protip
 Sending USR1 to the i3king process will restart
 i3king. Hint: `kill -USR1 $(< "$XDG_RUNTIME_DIR/i3ass/i3king.pid")`
 
-# OPTIONS
 
+## ENVIRONMENT
 
-
-## `-c`, `--config`         FILE   
-
-Override the value of the Environment variable
-**I3_KING_RULE_FILE** . Or the default value:  
-`~/.config/i3king/rules`
-
-## `--no-restart`        
-
-When the IPC socket is broken, i3king will automatically
-restart if this option is not set.
-
-## `--no-apply`          
-
-If this option is set it will not automatically
-apply rules to all windows when the IPC socket is
-broken (happens on a crash or on `restart`).
-This option has no effect if `--no-restart` is used.
-
-
-# ENVIRONMENT
-
-## BASHBUD_DIR
+### BASHBUD_DIR
 
 bashbud config dir location.
 
-## I3\_KING\_RULE\_FILE
+### I3_KING_RULE_FILE
 
 Path to file containing rules to be parsed.
 
-## I3\_KING\_PID\_FILE
+### I3_KING_PID_FILE
 
 When i3king is running this file contains the pid
 of the i3king process. It is used by **i3fyra** to
 know if i3king is running, if it is, it will try
 to match windows against the rules when `--float`
 option toggles the floating state to tiled.
-# SEE ALSO
-Project site: <https://github.com/budlabs/i3ass>
-
-# CONTACT
-File bugs and feature requests at the following URL:  
-<https://github.com/budlabs/i3ass/issues>
-
-# AUTHOR
-i3king was written by budRich of budlabs
+## CONTACT
+Send bugs and feature requests to:  
+https://github.com/budlabs/i3ass/issues
+## COPYRIGHT
+Copyright (c) 2021-2022, budRich of budlabs  
+SPDX-License-Identifier: MIT

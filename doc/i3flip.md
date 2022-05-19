@@ -1,20 +1,14 @@
-# i3flip
-
-Tabswitching done right
-
----
-
-usage: i3flip [--move|-m] DIRECTION
-
-    --verbose     | louder output                                   
-    --json JSON   | use JSON instead of output of i3-msg -t get_tree
-    -m, --move    | move instead of focus shift                     
-    -v, --version | print version info and exit                     
-    -h, --help    | print help and exit                             
-    --dryrun      | don’t execute any commands                      
-
-# USAGE
-
+## NAME
+i3flip - Tabswitching done right
+## SYNOPSIS
+`i3flip [--move|-m] DIRECTION`
+## OPTIONS
+    --dryrun           | don't execute any commands  
+    -h, --help         | print help and exit  
+    --json        JSON | use JSON instead of output of `i3-msg -t get_tree`  
+    -m, --move         | move instead of focus shift  
+    --verbose          | louder output  
+    -v, --version      | print version info and exit  
 `i3flip` switch containers without leaving the
 parent. Perfect for tabbed or stacked layout, but
 works on all layouts. If direction is `next` and
@@ -36,16 +30,9 @@ container will get focused.
     bindsym Mod4+Shift+Tab   exec --no-startup-id i3flip prev
 
 
-
-# OPTIONS
-
-
-# SEE ALSO
-Project site: <https://github.com/budlabs/i3ass>
-
-# CONTACT
-File bugs and feature requests at the following URL:  
-<https://github.com/budlabs/i3ass/issues>
-
-# AUTHOR
-i3flip was written by budRich of budlabs
+## CONTACT
+Send bugs and feature requests to:  
+https://github.com/budlabs/i3ass/issues
+## COPYRIGHT
+Copyright (c) 2018-2022, budRich of budlabs  
+SPDX-License-Identifier: MIT

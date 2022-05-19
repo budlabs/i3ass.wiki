@@ -1,39 +1,16 @@
-# i3fyra
-
-An advanced, simple grid-based tiling layout
-
----
-
-
-    i3fyra --show|-s CONTAINER  
-    i3fyra --float|-a  
-    i3fyra --hide|-z CONTAINER  
-    i3fyra --layout|-l LAYOUT [--array ARRAY]  
-    i3fyra --move|-m DIRECTION|CONTAINER [--conid|-n CON_ID] [--speed|-p INT]  
-    i3fyra --orientation ORIENTATION  
-    i3fyra --clear-virtuals  
-    i3fyra [--verbose] [--dryrun] [--force|-f]   
-    i3fyra --help|-h  
-    i3fyra --version|-v   
-
-    --verbose                      | print more stuff to stderr                              
-    -n, --conid CON_ID             | window with CON_ID will be used instead of active window
-    --array ARRAY                  | ARRAY should be the output of i3list                    
-    -p, --speed INT                | distance in px a floating windows will be moved         
-    --orientation ORIENTATION      | short description                                       
-    -m, --move DIRECTION|CONTAINER | move window/create container                            
-    -v, --version                  | louder output                                           
-    -h, --help                     | print help and exit                                     
-    -z, --hide CONTAINER           | Hide target containers if visible.                      
-    -f, --force                    | ignore virtual positioning.                             
-    -s, --show CONTAINER           | Show target container.                                  
-    --dryrun                       | don’t execute wm commands                               
-    --clear-virtuals               | clear/reset virtual positions                           
-    -l, --layout LAYOUT            | update the size of the layout                           
-    -a, --float                    | toggle floating state of a window                       
-
-# USAGE
-
+## NAME
+i3fyra - An advanced, simple grid-based tiling layout
+## SYNOPSIS
+    i3fyra --show|-s CONTAINER
+    i3fyra --float|-a
+    i3fyra --hide|-z CONTAINER
+    i3fyra --layout|-l LAYOUT [--array ARRAY]
+    i3fyra --move|-m DEST [--conid|-n CON_ID] [--speed|-p INT]
+    i3fyra --orientation ORIENTATION
+    i3fyra --clear-virtuals
+    i3fyra [--verbose] [--dryrun] [--force|-f] 
+    i3fyra --help|-h
+    i3fyra --version|-v 
 The layout consists of four containers:  
 
 ``` text
@@ -122,51 +99,29 @@ If this doesn't make sense, check out this
 demonstration on youtube:
 https://youtu.be/kU8gb6WLFk8
 
-# OPTIONS
-
-
-
-## `--array`   ARRAY   
+## OPTIONS
+    --array              ARRAY       | ARRAY should be the output of `i3list`  
+    --clear-virtuals                 | clear/reset virtual positions  
+    -n, --conid          CON_ID      | window with **CON_ID** will be used instead of active window  
+    --dryrun                         | don't execute wm commands  
+    -a, --float                      | toggle floating state of a window  
+    -f, --force                      | ignore virtual positioning.  
+    -h, --help                       | print help and exit  
+    -z, --hide           CONTAINER   | Hide target containers if visible.  
+    -l, --layout         LAYOUT      | update the size of the layout  
+    -m, --move           DEST        | move window/create container  
+    --orientation        ORIENTATION | short description  
+    -s, --show           CONTAINER   | Show target container.  
+    -p, --speed          INT         | distance in px a floating windows will be moved  
+    --verbose                        | print more stuff to stderr  
+    -v, --version                    | louder output  
+### --array              ARRAY       
 
 Use `--array ARRAY` to improve speed when
 **i3fyra** is executed from a script that already
 have the array, f.i. **i3run** and **i3Kornhe**.
 
-## `-m`, `--move`    DIRECTION\|CONTAINER   
-
-Moves current window to target container, either
-defined by it's name or it's position relative to
-the current container with a direction:
-[`l`|`left`][`r`|`right`][`u`|`up`][`d`|`down`] If
-the container doesnt exist it is created. If
-argument is a direction and there is no container
-in that direction, Connected container(s)
-visibility is toggled. If current window is
-floating or not inside ABCD, normal movement is
-performed. Distance for moving floating windows
-with this action can be defined with the `--speed`
-option. Example: `$ i3fyra --speed 30 -m r` Will
-move current window 30 pixels to the right, if it
-is floating.
-
-
-## `-s`, `--show`    CONTAINER   
-
-If it doesn't exist, it will be created and
-current window will be put in it. If it is
-visible, nothing happens. 
-
-
-## `-l`, `--layout`  LAYOUT   
-
-AB is on X axis from the left side if INT is
-positive, from the right side if it is negative.
-AC and BD is on Y axis from the top if INT is
-positive, from the bottom if it is negative. The
-whole argument needs to be quoted. Example:   `$
-i3fyra --layout 'AB=-300 BD=420'
-
-## `-a`, `--float`      
+### -a, --float                      
 
 Autolayout. If current window is tiled: floating
 enabled If window is floating, it will be put in a
@@ -177,15 +132,50 @@ container. If no containers exist, container
 there.
 
 
-# ENVIRONMENT
+### -l, --layout         LAYOUT      
 
-## I3FYRA\_WS
+AB is on X axis from the left side if INT is
+positive, from the right side if it is negative.
+AC and BD is on Y axis from the top if INT is
+positive, from the bottom if it is negative. The
+whole argument needs to be quoted. Example:   `$
+i3fyra --layout 'AB=-300 BD=420'
+
+### -m, --move           DEST        
+
+DEST can either be the name of a container
+(A|B|C|D), or it's position relative to the
+current container with a direction:[`l`|`left`]
+[`r`|`right`][`u`|`up`][`d`|`down`] If the
+container doesnt exist it is created. If argument
+is a direction and there is no container in that
+direction, Connected container(s) visibility is
+toggled. If current window is floating or not
+inside ABCD, normal movement is performed.
+Distance for moving floating windows with this
+action can be defined with the `--speed` option.
+Example: `$ i3fyra --speed 30 -m r` Will move
+current window 30 pixels to the right, if it is
+floating.
+
+
+### -s, --show           CONTAINER   
+
+If it doesn't exist, it will be created and
+current window will be put in it. If it is
+visible, nothing happens. 
+
+
+
+## ENVIRONMENT
+
+### I3FYRA_WS
 
 Workspace to use for i3fyra. If not set, the firs
 workspace that request to create the layout will
 be used.
 
-## I3FYRA\_MAIN\_CONTAINER  
+### I3FYRA_MAIN_CONTAINER  
 
 This container will be the chosen when a container
 is requested but not given. When using the command
@@ -193,26 +183,23 @@ autolayout (`-a`) for example, if the window is
 floating it will be sent to the main container, if
 no other containers exist. Defaults to A.
 
-## I3FYRA\_ORIENTATION  
+### I3FYRA_ORIENTATION  
 
 If set to `vertical` main split will be `AC` and
 families will be `AB` and `CD`. Otherwise main
 split will be `AB` and families will be `AC` and
 `BD`.
 
-## I3\_KING\_PID\_FILE  
+### I3_KING_PID_FILE  
 
 When i3king is running this file contains the pid
 of the i3king process. It is used by **i3fyra** to
 know if i3king is running, if it is, it will try
 to match windows against the rules when `--float`
 option toggles the floating state to tiled.
-# SEE ALSO
-Project site: <https://github.com/budlabs/i3ass>
-
-# CONTACT
-File bugs and feature requests at the following URL:  
-<https://github.com/budlabs/i3ass/issues>
-
-# AUTHOR
-i3fyra was written by budRich of budlabs
+## CONTACT
+Send bugs and feature requests to:  
+https://github.com/budlabs/i3ass/issues
+## COPYRIGHT
+Copyright (c) 2017-2022, budRich of budlabs  
+SPDX-License-Identifier: MIT
