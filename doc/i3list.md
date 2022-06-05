@@ -1,5 +1,5 @@
 ## NAME
-i3list - list information about the current i3 session.
+i3list - list information about the current i3 session
 ## SYNOPSIS
     i3list     [--json JSON]
     i3list     --instance|-i TARGET [--json JSON] [--verbose]
