@@ -5,13 +5,16 @@ seen in [budlabs youtube videos](https://youtube.com/c/dubbeltumme)
 ```bash
 #!/bin/bash
 
-while : ; do
-  # [[ $(i3get -r ci --print-format '%v') = URxvtourinfo ]] || {
-  #   clear
-  #   i3get -r ticoymdn --print-format '%k: %v\n'
-  # }
-  clear
-  i3get -r ticoymdn --print-format '%k: %v\n'
+this_window_id=$(i3get)
+clear
+i3get -r ticroymdn --print-format '%k: %v\n'
+
+while true ; do
+  [[ $(i3get) = $this_window_id ]] || {
+    clear
+    i3get -r ticroymdn --print-format '%k: %v\n'
+  }
+  
   i3-msg -qt subscribe '["window"]'
 done
 ```
