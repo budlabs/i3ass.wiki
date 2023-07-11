@@ -18,6 +18,23 @@ set $right Right
 # set $up    k
 # set $right l
 
+# bloated workspace name variables from the OG config
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# default/starting workspace (without this line, 
+# "zen" will be the default workspace).
+# primary is the name of the output.
+workspace $ws1 output primary
+
 # toggle floating state            | i3fyra
 # -----------------------------------------------
 bindsym $mod+Shift+space      exec --no-startup-id i3fyra --float
@@ -150,16 +167,7 @@ bindsym $mod+space focus mode_toggle
 
 bindsym $mod+f fullscreen toggle
 
-set $ws1 "1"
-set $ws2 "2"
-set $ws3 "3"
-set $ws4 "4"
-set $ws5 "5"
-set $ws6 "6"
-set $ws7 "7"
-set $ws8 "8"
-set $ws9 "9"
-set $ws10 "10"
+
 
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
@@ -259,6 +267,8 @@ set $super bindsym Mod4
 set $exec exec --no-startup-id 
 set $layout 'AB=-350 AC=220 BD=252'
 
+workspace 1 output primary
+
 $exec i3fyra --layout $layout
 
 # $super+Shift+r restart
@@ -331,38 +341,27 @@ mode "sizemode" {
   bindsym Escape $exec i3Kornhe x
 }
 
-set $ws1 "1"
-set $ws2 "2"
-set $ws3 "3"
-set $ws4 "4"
-set $ws5 "5"
-set $ws6 "6"
-set $ws7 "7"
-set $ws8 "8"
-set $ws9 "9"
-set $ws10 "10"
+$super+1 workspace 1
+$super+2 workspace 2
+$super+3 workspace 3
+$super+4 workspace 4
+$super+5 workspace 5
+$super+6 workspace 6
+$super+7 workspace 7
+$super+8 workspace 8
+$super+9 workspace 9
+$super+0 workspace 10
 
-$super+1 workspace number $ws1
-$super+2 workspace number $ws2
-$super+3 workspace number $ws3
-$super+4 workspace number $ws4
-$super+5 workspace number $ws5
-$super+6 workspace number $ws6
-$super+7 workspace number $ws7
-$super+8 workspace number $ws8
-$super+9 workspace number $ws9
-$super+0 workspace number $ws10
-
-$super+Shift+1 move container to workspace number $ws1
-$super+Shift+2 move container to workspace number $ws2
-$super+Shift+3 move container to workspace number $ws3
-$super+Shift+4 move container to workspace number $ws4
-$super+Shift+5 move container to workspace number $ws5
-$super+Shift+6 move container to workspace number $ws6
-$super+Shift+7 move container to workspace number $ws7
-$super+Shift+8 move container to workspace number $ws8
-$super+Shift+9 move container to workspace number $ws9
-$super+Shift+0 move container to workspace number $ws10
+$super+Shift+1 move container to workspace 1
+$super+Shift+2 move container to workspace 2
+$super+Shift+3 move container to workspace 3
+$super+Shift+4 move container to workspace 4
+$super+Shift+5 move container to workspace 5
+$super+Shift+6 move container to workspace 6
+$super+Shift+7 move container to workspace 7
+$super+Shift+8 move container to workspace 8
+$super+Shift+9 move container to workspace 9
+$super+Shift+0 move container to workspace 10
 
 $super+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
