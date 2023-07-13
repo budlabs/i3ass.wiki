@@ -44,5 +44,5 @@ Defaults to: $XDG_RUNTIME_DIR/i3ass/i3Kornhe.fifo
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2022, budRich of budlabs  
+Copyright (c) 2017-2023, budRich of budlabs  
 SPDX-License-Identifier: MIT

@@ -206,5 +206,5 @@ option toggles the floating state to tiled.
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2022, budRich of budlabs  
+Copyright (c) 2017-2023, budRich of budlabs  
 SPDX-License-Identifier: MIT

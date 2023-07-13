@@ -1,5 +1,5 @@
 ## NAME
-i3var - get or get a i3 variable
+i3var - get or set a i3 variable
 ## SYNOPSIS
     i3var     set VARNAME [VALUE] [--json JSON]
     i3var     get VARNAME [--json JSON]
@@ -27,5 +27,5 @@ its value will be printed to **STDOUT**.
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2022, budRich of budlabs  
+Copyright (c) 2017-2023, budRich of budlabs  
 SPDX-License-Identifier: MIT

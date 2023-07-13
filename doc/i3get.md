@@ -11,9 +11,10 @@ i3get - prints info about a specific window to stdout
     --json             TREE          | Use TREE instead of the output of `i3-msg -t get_tree`
     -m, --mark         MARK          | MARK | target containers with MARK  
     -r, --print        OUTPUT        | what to print. defaults to 'n'  
-    --print-format     FORMAT_STRING | %v is value, %k is name. default: '%v\n'  
+    --print-format     FORMAT_STRING | %v is value, %k is name. default: '%vn'  
     --role             ROLE          | match ROLE against window_role  
     -y, --synk                       | block script till window exist.
+    --timeout          SECONDS       | seconds for --synk to timeout (defaults to 60)  
     -t, --title        TITLE         | target windows with TITLE  
     -o, --titleformat  TITLE_FORMAT  | match TITLE_FORMAT against title_format  
     --type             TYPE          | match TYPE against window_type  
@@ -83,5 +84,5 @@ user_off
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2022, budRich of budlabs  
+Copyright (c) 2017-2023, budRich of budlabs  
 SPDX-License-Identifier: MIT

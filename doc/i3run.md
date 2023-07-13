@@ -1,7 +1,7 @@
 ## NAME
 i3run - Run, Raise or hide windows in i3wm
 ## SYNOPSIS
-    i3run --instance|-i INSTANCE  [--hide] [--summon|-s] [--nohide|-g] [--verbose]
+    i3run --instance|-i INSTANCE  [--hide] [--summon|-s] [--nohide|-g] [--verbose] [--silent]
     i3run --class|-c    CLASS     [--hide] [--rename|-x OLD_NAME] 
     i3run --title|-t    TITLE     [--hide] [--rename-instance OLD_NAME] [--rename-class OLD_NAME] [--rename-title OLD_NAME]
     i3run --conid|-n    CON_ID    [--hide] [--force|-f] [--FORCE|-F] 
@@ -23,6 +23,7 @@ i3run - Run, Raise or hide windows in i3wm
     --rename-class        OLD_NAME | explicitly rename the class.
     --rename-instance     OLD_NAME | explicitly rename the instance. 
     --rename-title        OLD_NAME | explicitly rename the title.
+    --silent                       | don't print the container ID of found/created window  
     -s, --summon                   | summon window instead of switching workspace focus  
     -t, --title           TITLE    | Search for windows with the given TITLE  
     --verbose                      | More stuff is printed to stderr  
@@ -126,5 +127,5 @@ workspace.
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2022, budRich of budlabs  
+Copyright (c) 2017-2023, budRich of budlabs  
 SPDX-License-Identifier: MIT
