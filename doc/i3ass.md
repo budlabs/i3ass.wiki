@@ -16,5 +16,5 @@ I3FYRA_WS and I3FYRA_MAIN_CONTAINER.
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2023, budRich of budlabs  
+Copyright (c) 2023-2025, budRich of budlabs  
 SPDX-License-Identifier: MIT

@@ -8,6 +8,8 @@ i3fyra - An advanced, simple grid-based tiling layout
     i3fyra --move|-m DEST [--conid|-n CON_ID] [--speed|-p INT]
     i3fyra --orientation ORIENTATION
     i3fyra --clear-virtuals
+    i3fyra --mono|-M
+    i3fyra --rotate AXIS
     i3fyra [--verbose] [--dryrun] [--force|-f] 
     i3fyra --help|-h
     i3fyra --version|-v 
@@ -109,8 +111,10 @@ https://youtu.be/kU8gb6WLFk8
     -h, --help                       | print help and exit  
     -z, --hide           CONTAINER   | Hide target containers if visible.  
     -l, --layout         LAYOUT      | update the size of the layout  
+    -M, --mono                       | toggle monocle mode 
     -m, --move           DEST        | move window/create container  
-    --orientation        ORIENTATION | short description  
+    --orientation        ORIENTATION | main split orientation on i3fyra WS (horizontal|vertical|toggle)
+    --rotate             AXIS        | switch position with <sibling|family>  
     -s, --show           CONTAINER   | Show target container.  
     -p, --speed          INT         | distance in px a floating windows will be moved  
     --verbose                        | print more stuff to stderr  
@@ -206,5 +210,5 @@ option toggles the floating state to tiled.
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2023, budRich of budlabs  
+Copyright (c) 2017-2025, budRich of budlabs  
 SPDX-License-Identifier: MIT

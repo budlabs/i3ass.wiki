@@ -38,5 +38,5 @@ the last command (`kill`), destroys the container.
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2023, budRich of budlabs  
+Copyright (c) 2017-2025, budRich of budlabs  
 SPDX-License-Identifier: MIT

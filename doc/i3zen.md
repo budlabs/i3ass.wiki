@@ -36,7 +36,7 @@ from.
 Send bugs and feature requests to:  
 https://github.com/budlabs/i3ass/issues
 ## COPYRIGHT
-Copyright (c) 2017-2023, budRich of budlabs  
+Copyright (c) 2017-2025, budRich of budlabs  
 SPDX-License-Identifier: MIT
 ## SEE ALSO
 https://www.reddit.com/r/i3wm/comments/6x8ajm/oc_i3zen/  
